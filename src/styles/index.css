@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #fefefe;
+  --text-main: #171717;
+  --accent-orange: #f97316;
+  --accent-gold: #f59e0b;
+  --accent-amber: #fbbf24;
+}
+
+[data-theme="dark"] {
+  --bg-main: #171717;
+  --text-main: #fefefe;
+  --accent-orange: #fb923c;
+  --accent-gold: #fcd34d;
+  --accent-amber: #fde68a;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-primary-50 dark:bg-primary-900 text-primary-900 dark:text-primary-50;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1 active:translate-y-0;
+  }
+  
+  .btn-gold {
+    @apply bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:shadow-2xl hover:shadow-gold-500/25 hover:-translate-y-1 active:translate-y-0;
+  }
+  
+  .btn-amber {
+    @apply bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-primary-900 px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:shadow-2xl hover:shadow-amber-400/25 hover:-translate-y-1 active:translate-y-0;
+  }
+  
+  .btn-neon {
+    @apply bg-gradient-to-r from-neon-500 to-neon-600 hover:from-neon-600 hover:to-neon-700 text-white px-8 py-4 rounded-2xl font-semibold transition-all duration-300 hover:shadow-2xl hover:shadow-neon-500/25 hover:-translate-y-1 active:translate-y-0;
+  }
+  
+  .glass-panel {
+    @apply bg-white/10 dark:bg-black/10 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-3xl transition-all duration-300;
+  }
+  
+  .input-field {
+    @apply w-full px-6 py-4 bg-white/50 dark:bg-black/20 backdrop-blur-xl border border-white/30 dark:border-white/10 rounded-2xl focus:ring-2 focus:ring-accent-500 focus:border-transparent text-primary-900 dark:text-primary-50 transition-all duration-300 placeholder:text-primary-500;
+  }
+  
+  .feature-blob {
+    @apply relative overflow-hidden rounded-[2rem] bg-gradient-to-br p-8 transition-all duration-500 hover:scale-105 hover:-rotate-1;
+  }
+  
+  .hero-text {
+    @apply text-white dark:text-white;
+  }
+  
+  .feature-text {
+    @apply text-primary-900 dark:text-white;
+  }
+  
+  .feature-icon {
+    @apply bg-white/20 dark:bg-white/20 backdrop-blur-xl;
+  }
+  
+  .feature-card {
+    @apply bg-gradient-to-br from-primary-100 to-primary-200 dark:from-orange-500 dark:to-gold-500;
+  }
+  
+  .nav-text {
+    @apply text-white font-bold;
+  }
+}
