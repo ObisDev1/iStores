@@ -40,7 +40,7 @@ const Home = () => {
   ]
 
   return (
-    <div className="min-h-screen pt-32">
+    <div className="min-h-screen pt-20">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Hero Background Image */}
@@ -104,7 +104,7 @@ const Home = () => {
           >
             <div className="flex items-center justify-center mb-8">
               <Sparkles className="text-amber-500 mr-4" size={32} />
-              <h1 className="text-6xl md:text-8xl font-display font-bold">
+              <h1 className="text-4xl sm:text-6xl md:text-8xl font-display font-bold">
                 <span className="bg-gradient-to-r from-orange-600 via-gold-600 to-amber-600 dark:from-orange-400 dark:via-gold-400 dark:to-amber-400 bg-clip-text text-transparent">
                   iStores
                 </span>
@@ -116,7 +116,7 @@ const Home = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="text-3xl md:text-4xl font-bold hero-text mb-4"
+              className="text-xl sm:text-2xl md:text-4xl font-bold hero-text mb-4"
             >
               Ijele Super Stores
             </motion.p>
@@ -125,7 +125,7 @@ const Home = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.8 }}
-              className="text-lg md:text-xl hero-text mb-12 max-w-3xl mx-auto leading-relaxed"
+              className="text-sm sm:text-lg md:text-xl hero-text mb-8 sm:mb-12 max-w-3xl mx-auto leading-relaxed px-4"
             >
               Experience the future of shopping with our premium groceries, recreational activities, 
               and cutting-edge hospitality services.
@@ -173,10 +173,10 @@ const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-20"
           >
-            <h2 className="text-5xl md:text-6xl font-display font-bold bg-gradient-to-r from-primary-900 to-accent-600 dark:from-primary-100 dark:to-accent-400 bg-clip-text text-transparent mb-6">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold bg-gradient-to-r from-primary-900 to-accent-600 dark:from-primary-100 dark:to-accent-400 bg-clip-text text-transparent mb-6">
               What We Offer
             </h2>
-            <p className="text-xl text-primary-600 dark:text-primary-400 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg md:text-xl text-primary-600 dark:text-primary-400 max-w-3xl mx-auto px-4">
               Discover our premium services designed to elevate your lifestyle
             </p>
           </motion.div>

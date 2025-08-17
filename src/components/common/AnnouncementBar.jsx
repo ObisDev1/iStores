@@ -2,11 +2,12 @@ import React, { useState, useEffect } from 'react'
 import { X, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { db } from '../../services/supabase'
+import { useAnnouncement } from '../../contexts/AnnouncementContext'
 
 const AnnouncementBar = () => {
+  const { isAnnouncementVisible, setIsAnnouncementVisible } = useAnnouncement()
   const [announcements, setAnnouncements] = useState([])
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [isVisible, setIsVisible] = useState(true)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -48,9 +49,13 @@ const AnnouncementBar = () => {
     setCurrentIndex((prev) => (prev - 1 + announcements.length) % announcements.length)
   }
 
-  console.log('Render check:', { isVisible, isLoading, announcementsLength: announcements.length })
+  console.log('Render check:', { isAnnouncementVisible, isLoading, announcementsLength: announcements.length })
   
   if (isLoading) {
+    return null
+  }
+
+  if (!isAnnouncementVisible) {
     return null
   }
 
@@ -65,7 +70,7 @@ const AnnouncementBar = () => {
   const currentAnnouncement = announcements[currentIndex]
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 overflow-hidden bg-gradient-to-r from-orange-600 via-gold-600 to-amber-500">
+    <div className="fixed top-0 left-0 right-0 z-50 overflow-hidden bg-gradient-to-r from-orange-600 via-gold-600 to-amber-500 announcement-bar">
         {/* Animated background pattern */}
         <div className="absolute inset-0">
           <motion.div
@@ -78,13 +83,13 @@ const AnnouncementBar = () => {
           />
         </div>
         
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between py-4">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between py-2 sm:py-4">
             {/* Navigation arrows */}
             {announcements.length > 1 && (
               <button
                 onClick={prevAnnouncement}
-                className="p-2 rounded-xl bg-white/20 backdrop-blur-xl hover:bg-white/30 transition-all duration-300 hover:scale-110"
+                className="hidden sm:flex p-2 rounded-xl bg-white/20 backdrop-blur-xl hover:bg-white/30 transition-all duration-300 hover:scale-110"
               >
                 <ChevronLeft size={18} className="text-white" />
               </button>
@@ -110,7 +115,7 @@ const AnnouncementBar = () => {
                     </span>
                   </div>
                   
-                  <span className="text-white font-semibold text-sm md:text-base">
+                  <span className="text-white font-semibold text-xs sm:text-sm md:text-base">
                     {currentAnnouncement.title}
                   </span>
                   
@@ -129,30 +134,17 @@ const AnnouncementBar = () => {
                 <>
                   <button
                     onClick={nextAnnouncement}
-                    className="p-2 rounded-xl bg-white/20 backdrop-blur-xl hover:bg-white/30 transition-all duration-300 hover:scale-110"
+                    className="hidden sm:flex p-2 rounded-xl bg-white/20 backdrop-blur-xl hover:bg-white/30 transition-all duration-300 hover:scale-110"
                   >
                     <ChevronRight size={18} className="text-white" />
                   </button>
                   
-                  {/* Dots indicator */}
-                  <div className="flex space-x-2">
-                    {announcements.map((_, index) => (
-                      <button
-                        key={index}
-                        onClick={() => setCurrentIndex(index)}
-                        className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                          index === currentIndex 
-                            ? 'bg-white scale-125' 
-                            : 'bg-white/40 hover:bg-white/60'
-                        }`}
-                      />
-                    ))}
-                  </div>
+
                 </>
               )}
               
               <button
-                onClick={() => setIsVisible(false)}
+                onClick={() => setIsAnnouncementVisible(false)}
                 className="p-2 rounded-xl bg-white/20 backdrop-blur-xl hover:bg-white/30 transition-all duration-300 hover:scale-110"
               >
                 <X size={18} className="text-white" />

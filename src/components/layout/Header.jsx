@@ -4,6 +4,7 @@ import { Menu, X, ShoppingCart, Sun, Moon, User, LogOut } from 'lucide-react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useTheme } from '../../contexts/ThemeContext'
 import { useCart } from '../../hooks/useCart'
+import { useAnnouncement } from '../../contexts/AnnouncementContext'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const Header = () => {
@@ -12,6 +13,7 @@ const Header = () => {
   const { user, signOut, isAdmin } = useAuth()
   const { isDark, toggleTheme } = useTheme()
   const { toggleCart, getItemCount } = useCart()
+  const { isAnnouncementVisible } = useAnnouncement()
   const location = useLocation()
 
   const navigation = [
@@ -25,7 +27,7 @@ const Header = () => {
   const isActive = (path) => location.pathname === path
 
   return (
-    <header className="sticky top-16 w-full z-40 relative overflow-hidden">
+    <header className={`sticky w-full z-40 relative overflow-hidden ${isAnnouncementVisible ? 'top-16' : 'top-0'}`}>
       {/* Nav Background Image */}
       <div className="absolute inset-0">
         <img 
@@ -45,7 +47,7 @@ const Header = () => {
         </div>
       </div>
       <div className="relative z-10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 group">
@@ -55,7 +57,7 @@ const Header = () => {
               </div>
               <div className="absolute inset-0 bg-gradient-to-br from-accent-500 via-electric-500 to-neon-500 rounded-2xl blur-lg opacity-30 group-hover:opacity-50 transition-opacity duration-300"></div>
             </div>
-            <span className="text-2xl font-display nav-text">
+            <span className="text-xl sm:text-2xl font-display nav-text">
               Stores
             </span>
           </Link>
@@ -86,7 +88,7 @@ const Header = () => {
           </nav>
 
           {/* Right side actions */}
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}

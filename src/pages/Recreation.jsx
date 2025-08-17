@@ -55,17 +55,17 @@ const Recreation = () => {
 
   return (
     <div className="min-h-screen pt-32 pb-16">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-5xl md:text-6xl font-display font-bold bg-gradient-to-r from-primary-900 to-accent-600 dark:from-primary-100 dark:to-accent-400 bg-clip-text text-transparent mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold bg-gradient-to-r from-primary-900 to-accent-600 dark:from-primary-100 dark:to-accent-400 bg-clip-text text-transparent mb-6">
             Recreation Center
           </h1>
-          <p className="text-xl text-primary-600 dark:text-primary-400 max-w-3xl mx-auto">
+          <p className="text-base sm:text-lg md:text-xl text-primary-600 dark:text-primary-400 max-w-3xl mx-auto px-4">
             Enjoy premium recreational facilities and live sports entertainment
           </p>
         </motion.div>
@@ -105,7 +105,7 @@ const Recreation = () => {
           {activeTab === 'activities' && (
             <div className="space-y-8">
               {/* Activities Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {activities.map((activity, index) => (
                   <motion.div
                     key={activity.id}

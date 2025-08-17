@@ -29,7 +29,7 @@ const ShopPreview = () => {
     if (products.length === 0) return
     const interval = setInterval(() => {
       setCurrentIndex(prev => (prev + 3) % products.length)
-    }, 4000)
+    }, 5000)
     return () => clearInterval(interval)
   }, [products.length])
 

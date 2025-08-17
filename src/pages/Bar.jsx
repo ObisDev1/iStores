@@ -68,18 +68,18 @@ const Bar = () => {
         }}></div>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <h1 className="text-6xl md:text-7xl font-display font-bold bg-gradient-to-r from-gold-400 via-gold-300 to-amber-400 bg-clip-text text-transparent mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-bold bg-gradient-to-r from-gold-400 via-gold-300 to-amber-400 bg-clip-text text-transparent mb-6">
             Royal Bar
           </h1>
           <div className="w-24 h-1 bg-gradient-to-r from-gold-400 to-amber-400 mx-auto mb-6"></div>
-          <p className="text-xl text-gold-200 max-w-3xl mx-auto font-medium">
+          <p className="text-base sm:text-lg md:text-xl text-gold-200 max-w-3xl mx-auto font-medium px-4">
             Indulge in the finest selection of premium spirits and champagnes
           </p>
         </motion.div>
@@ -92,7 +92,7 @@ const Bar = () => {
           </div>
         ) : (
           /* Drinks Layout */
-          <div className="grid grid-cols-8 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
           {/* Row 1: 3-2-3 */}
           <div className="col-span-3 space-y-8">
             <DrinkItem drink={drinks[0]} delay={0.1} />
